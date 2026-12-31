@@ -65,6 +65,6 @@ const server = http.createServer((req, res) => {
   res.end('Not found');
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, '66.241.124.199', () => {
   console.log(`Server running on port ${PORT}`);
 });
