@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8080;
 const DATA_FILE = path.join(fs.existsSync('/data') ? '/data' : __dirname, 'data.json');
 const HTML_FILE = path.join(__dirname, 'public', 'index.html');
 
