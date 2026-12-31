@@ -191,6 +191,8 @@
     }
 
     .card:not(.has-photo) .card-photo { display: none; }
+    .card:not(.has-photo) .card-info { display: block; }
+    .card:not(.has-photo) .card-fields { padding-top: 0; }
 
     .card-fields {
       flex: 1 1 auto;
@@ -203,6 +205,7 @@
     .card-defer { margin-top: 14px; }
     .spacer-body { flex: 1 1 0; min-height: 8px; }
 
+    /* Безшовна біжуча стрічка */
     .strip {
       background: var(--strip);
       overflow: hidden;
@@ -275,6 +278,7 @@
     .fab svg { width: 21px; height: 21px; }
     .flip.flipped .fab { opacity: 0; pointer-events: none; }
 
+    /* Зворотна сторона (оновлений дизайн QR) */
     .face-back {
       transform: rotateY(180deg);
       background: #ffffff;
@@ -759,7 +763,7 @@
       left: 16px;
       right: 16px;
       bottom: 92px;
-      z-index: 90;
+      z-index: 250;
       background: #2c2b27;
       color: #ffffff;
       border-radius: 14px;
@@ -774,12 +778,134 @@
     }
 
     .toastmsg.show { opacity: 1; transform: translateY(0); }
+
+    /* Екран коду для входу */
+    .pin-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(max(18px, env(safe-area-inset-top)) + 26px) 28px calc(max(24px, env(safe-area-inset-bottom)) + 16px);
+      transition: opacity 0.25s ease;
+    }
+
+    .pin-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pin-screen[hidden] { display: none; }
+
+    .pin-title {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #1a1a1a;
+      transform: scale(1.1);
+    }
+
+    .pin-dots.error {
+      animation: pinShake 0.35s ease;
+    }
+
+    .pin-dots.error .pin-dot {
+      background: #d93829;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px 22px;
+      max-width: 290px;
+      width: 100%;
+      margin: 0 auto 32px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .pin-key {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 30px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    .pin-key:active {
+      transform: scale(0.92);
+      background: #f0ede2;
+    }
+
+    .pin-del {
+      background: none;
+      border: none;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.1s ease;
+    }
+
+    .pin-del:active { transform: scale(0.9); }
+
+    .pin-forgot {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      padding: 8px;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
   <div class="phone-frame">
     <div id="app">
-      <!-- ЕКРАН 1: РЕЗЕРВ ID -->
+      <!-- ЕКРАН 1: РЕЗЕРВ ID (без фото на картці) -->
       <section class="screen" data-screen="reserve">
         <div class="top">
           <button type="button" class="notif" id="notifBtn">
@@ -794,7 +920,7 @@
         <div class="wrap">
           <div class="flip" id="flipCard" role="button" tabindex="0" aria-pressed="false" title="Натисніть, щоб перевернути картку">
             <div class="flip-inner">
-              <div class="face card has-photo" id="frontCard">
+              <div class="face card" id="frontCard">
                 <div class="card-top">
                   <div class="card-head">
                     <div class="title">Резерв ID</div>
@@ -812,11 +938,11 @@
                     </div>
                     <div class="card-fields">
                       <div class="field-label">Дата народження:</div>
-                      <div class="field-value" id="mainBirth">01.01.1990</div>
+                      <div class="field-value" id="mainBirth">18.11.1995</div>
 
                       <div class="card-defer" id="mainDeferBlock">
                         <div class="field-label">Відстрочка до:</div>
-                        <div class="field-value" id="mainDefer">06.07.2027</div>
+                        <div class="field-value" id="mainDefer">26.06.2027</div>
                       </div>
                     </div>
                   </div>
@@ -826,9 +952,9 @@
 
                 <div class="strip mil" id="mainStrip">
                   <div class="marquee-track">
-  <span class="marquee">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
-  <span class="marquee" aria-hidden="true">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
-</div>
+                    <span class="marquee">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
+                    <span class="marquee" aria-hidden="true">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
+                  </div>
                 </div>
 
                 <div class="card-bottom">
@@ -847,7 +973,7 @@
               </div>
 
               <div class="face face-back">
-                <div class="qr-title">QR-код дійсний до 1 грудня 2027</div>
+                <div class="qr-title">QR-код дійсний до 25 червень 2027</div>
                 <canvas class="qr-canvas" id="qrCanvas" width="320" height="320"></canvas>
                 <div class="qr-note">
                   <span class="ic">i</span>
@@ -1020,9 +1146,9 @@
 
         <div class="strip mil" id="docStrip">
           <div class="marquee-track">
-  <span class="marquee">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
-  <span class="marquee" aria-hidden="true">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
-</div>
+            <span class="marquee">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
+            <span class="marquee" aria-hidden="true">Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp; Документ оновлено о 07:50 | 18.12.2026 &nbsp;•&nbsp;</span>
+          </div>
         </div>
 
         <div class="doc-cards">
@@ -1038,14 +1164,14 @@
                 <img id="docPhoto" alt="Фото" />
               </div>
               <div class="dv-idcol">
-                <div style="color:var(--muted)">Дата народження:<div class="dvval" id="docBirth">01.01.1990</div></div>
+                <div style="color:var(--muted)">Дата народження:<div class="dvval" id="docBirth">18.11.1995</div></div>
                 <div class="dvrow">РНОКПП:<div class="dvval" id="docRnokpp">0000000000</div></div>
               </div>
             </div>
           </div>
 
           <div class="dvcard">
-            <div class="dvkv"><span class="k">Відстрочка до:</span><span class="v" id="docDefer">06.07.2027</span></div>
+            <div class="dvkv"><span class="k">Відстрочка до:</span><span class="v" id="docDefer">26.06.2027</span></div>
             <div class="dvdiv"></div>
             <div class="dvkv"><span class="k">Тип відстрочки:</span><span class="v" id="docDeferType">бронювання</span></div>
           </div>
@@ -1169,6 +1295,42 @@
     </div>
 
     <div class="toastmsg" id="toast" role="status" aria-live="polite">Повідомлення</div>
+
+    <!-- ЕКРАН КОДУ ДЛЯ ВХОДУ -->
+    <div class="pin-screen" id="pinScreen">
+      <div class="pin-title">Код для входу</div>
+
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div>
+        <div class="pin-pad" id="pinPad">
+          <button type="button" class="pin-key" data-digit="1">1</button>
+          <button type="button" class="pin-key" data-digit="2">2</button>
+          <button type="button" class="pin-key" data-digit="3">3</button>
+          <button type="button" class="pin-key" data-digit="4">4</button>
+          <button type="button" class="pin-key" data-digit="5">5</button>
+          <button type="button" class="pin-key" data-digit="6">6</button>
+          <button type="button" class="pin-key" data-digit="7">7</button>
+          <button type="button" class="pin-key" data-digit="8">8</button>
+          <button type="button" class="pin-key" data-digit="9">9</button>
+          <span></span>
+          <button type="button" class="pin-key" data-digit="0">0</button>
+          <button type="button" class="pin-del" id="pinDel" aria-label="Стерти">
+            <svg width="42" height="30" viewBox="0 0 42 30" fill="none">
+              <path d="M12.5 2H37a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H12.5L2 15 12.5 2Z" fill="#ffffff"/>
+              <path d="M21 10.5l9 9M30 10.5l-9 9" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="pin-forgot" id="pinForgot">Не пам’ятаю код для входу</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1179,9 +1341,9 @@
       lastName: 'ПРІЗВИЩЕ',
       firstName: "ІМ'Я",
       middleName: 'По батькові',
-      birth: '01.01.1990',
+      birth: '18.11.1995',
       rnokpp: '0000000000',
-      defer: '06.07.2027',
+      defer: '26.06.2027',
       status: 'Військовозобовʼязаний',
       deferType: 'бронювання',
       vlkDecision: 'Придатний до військової служби',
@@ -1356,15 +1518,13 @@
         rect(cx, cy, 1, 1);
       };
 
-      // Основные угловые квадраты
       drawFinder(0, 0);
       drawFinder(cells - 7, 0);
       drawFinder(0, cells - 7);
 
-      // Заполнение остального поля плотным паттерном
       let seed = 84729153;
-      const inZone = (x, y, gx, gy, size) =>
-        x >= gx && x < gx + size && y >= gy && y < gy + size;
+      const inZone = (x, y, gx, gy, sz) =>
+        x >= gx && x < gx + sz && y >= gy && y < gy + sz;
 
       for (let y = 0; y < cells; y++) {
         for (let x = 0; x < cells; x++) {
@@ -1375,7 +1535,6 @@
           ) {
             continue;
           }
-          // Полосы синхронизации
           if (y === 6 || x === 6) {
             if ((x + y) % 2 === 0) rect(x, y);
             continue;
@@ -1387,7 +1546,6 @@
         }
       }
 
-      // Внутренние квадраты выравнивания (как у плотного QR)
       const align = [24, 42];
       align.forEach((ax) => {
         align.forEach((ay) => {
@@ -1399,7 +1557,6 @@
     drawQRCode($('qrCanvas'));
     applyDataToUI(appData);
 
-    // Завантажити збережені дані з сервера при відкритті сторінки
     loadDataFromServer().then((loaded) => {
       appData = loaded;
       applyDataToUI(appData);
@@ -1544,6 +1701,55 @@
       const saved = await saveDataToStorage(appData);
       editModal.hidden = true;
       showToast(saved ? 'Усі дані збережено на сервері' : 'Помилка збереження на сервері');
+    });
+
+    // Екран блокування (код за замовчуванням: 1111)
+    const DEFAULT_PIN = '1111';
+    const pinScreen = $('pinScreen');
+    const pinDotsWrap = $('pinDots');
+    const pinDots = pinDotsWrap.querySelectorAll('.pin-dot');
+    let enteredPin = '';
+
+    function updatePinDots() {
+      pinDots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < enteredPin.length);
+      });
+    }
+
+    function handlePinDigit(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      updatePinDots();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === DEFAULT_PIN) {
+          setTimeout(() => {
+            pinScreen.classList.add('hide');
+            setTimeout(() => { pinScreen.hidden = true; }, 260);
+          }, 120);
+        } else {
+          pinDotsWrap.classList.add('error');
+          setTimeout(() => {
+            pinDotsWrap.classList.remove('error');
+            enteredPin = '';
+            updatePinDots();
+          }, 400);
+        }
+      }
+    }
+
+    document.querySelectorAll('.pin-key').forEach((btn) => {
+      btn.addEventListener('click', () => handlePinDigit(btn.dataset.digit));
+    });
+
+    $('pinDel').addEventListener('click', () => {
+      if (!enteredPin.length) return;
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    });
+
+    $('pinForgot').addEventListener('click', () => {
+      showToast('Код для входу: ' + DEFAULT_PIN);
     });
   </script>
 </body>
