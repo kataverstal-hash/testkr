@@ -18,7 +18,7 @@
       --muted: #6a6657;
       --white: #fbfdfc;
       --divider: rgba(0, 0, 0, 0.12);
-      --divider-soft: rgba(0, 0, 0, 0.08);
+      --divider-soft: rgba(0, 0, 0, 0.10);
     }
 
     * {
@@ -74,6 +74,105 @@
       overscroll-behavior: contain;
     }
 
+    /* Під-екрани (Сповіщення, Штрафи, Активні сесії, Налаштування) */
+    .subscreen {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .subscreen[hidden] { display: none; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0.7; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .sub-top {
+      padding: calc(max(14px, env(safe-area-inset-top)) + 10px) 20px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #f3f1e8;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .back-btn:active { transform: scale(0.92); }
+
+    .sub-title {
+      padding: 8px 24px 0;
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .sub-desc {
+      padding: 16px 24px 0;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    .sub-bottom {
+      margin-top: auto;
+      padding: 16px 24px calc(max(20px, env(safe-area-inset-bottom)) + 12px);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input {
+      width: 22px;
+      height: 22px;
+      accent-color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    .orange-btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 28px;
+      border: none;
+      background: var(--accent);
+      color: #000000;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .orange-btn:active { transform: scale(0.98); }
+
+    /* Верхня панель головної картки */
     .top {
       display: flex;
       justify-content: flex-end;
@@ -205,7 +304,7 @@
     .card-defer { margin-top: 14px; }
     .spacer-body { flex: 1 1 0; min-height: 8px; }
 
-    /* Безшовна біжуча стрічка */
+    /* Біжуча стрічка */
     .strip {
       background: var(--strip);
       overflow: hidden;
@@ -278,7 +377,7 @@
     .fab svg { width: 21px; height: 21px; }
     .flip.flipped .fab { opacity: 0; pointer-events: none; }
 
-    /* Зворотна сторона (оновлений дизайн QR) */
+    /* Зворотна сторона (QR) */
     .face-back {
       transform: rotateY(180deg);
       background: #ffffff;
@@ -339,15 +438,21 @@
       font-weight: 700;
     }
 
+    /* Вкладки Сервіси, Вакансії, Меню */
     .page-title {
       padding: calc(max(14px, env(safe-area-inset-top)) + 20px) 24px 0;
-      font-size: 27px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
-    .page-sub { padding: 6px 24px 0; font-size: 13px; color: #73736a; }
-    .svc-list { margin-top: 16px; }
+    .page-sub {
+      padding: 6px 24px 0;
+      font-size: 15px;
+      color: #7d796a;
+    }
+
+    .svc-list { margin-top: 10px; }
 
     .svc-row {
       display: flex;
@@ -358,9 +463,10 @@
       background: none;
       border: none;
       color: var(--text);
-      font-size: 16px;
+      font-family: inherit;
+      font-size: 18px;
       font-weight: 500;
-      line-height: 22px;
+      line-height: 24px;
       text-align: left;
       padding: 20px 24px;
       cursor: pointer;
@@ -368,6 +474,43 @@
 
     .svc-row:active { background: rgba(0, 0, 0, 0.04); }
     .svc-div { height: 1px; background: var(--divider-soft); margin: 0 24px; }
+
+    .chev {
+      font-size: 22px;
+      line-height: 1;
+      color: #111111;
+      font-weight: 400;
+    }
+
+    /* Вакансії (intro + список) */
+    .vac-top {
+      display: flex;
+      justify-content: flex-end;
+      padding: calc(max(14px, env(safe-area-inset-top)) + 8px) 24px 0;
+    }
+
+    .vac-help-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #111111;
+      background: none;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .vac-intro-body {
+      padding: 16px 24px 0;
+      font-size: 18px;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    .vac-intro-body p + p { margin-top: 20px; }
 
     .vac-card {
       margin: 16px 24px 0;
@@ -403,33 +546,202 @@
       cursor: pointer;
     }
 
+    /* Меню */
     .menu-group {
-      margin: 16px 24px 0;
+      margin: 14px 20px 0;
       background: var(--white);
-      border-radius: 14px;
+      border-radius: 18px;
       overflow: hidden;
     }
 
     .menu-row {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
       width: 100%;
       background: none;
       border: none;
       color: var(--text);
-      font-size: 15.5px;
+      font-family: inherit;
+      font-size: 17px;
       font-weight: 500;
+      line-height: 1.25;
       text-align: left;
-      padding: 16px 18px;
+      padding: 18px 20px;
       cursor: pointer;
     }
 
     .menu-row:active { background: rgba(0, 0, 0, 0.03); }
-    .menu-row .ic { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
-    .menu-row .lbl { flex: 1 1 auto; }
-    .menu-div { height: 1px; background: rgba(0, 0, 0, 0.09); margin: 0 18px; }
 
+    .menu-row .ic {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-row .lbl { flex: 1 1 auto; }
+    .menu-div { height: 1px; background: rgba(0, 0, 0, 0.08); margin: 0 20px; }
+
+    .logout-btn {
+      display: block;
+      margin: 26px auto 16px;
+      padding: 14px 36px;
+      border-radius: 999px;
+      border: none;
+      background: #2f2f2b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .logout-btn:active { transform: scale(0.96); }
+
+    .privacy-link {
+      display: block;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #1a1a1a;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      margin: 0 auto 24px;
+      cursor: pointer;
+      padding: 0 24px;
+    }
+
+    /* Картки сповіщень та сесій */
+    .white-card {
+      margin: 14px 20px 0;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .notif-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .notif-body {
+      margin-top: 12px;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .notif-div {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 16px 0 12px;
+    }
+
+    .notif-time {
+      font-size: 15px;
+      color: #8c887a;
+    }
+
+    .session-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .session-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3ea832;
+    }
+
+    .session-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .session-os {
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .session-meta {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: #827e70;
+    }
+
+    /* Перемикачі в Налаштуваннях */
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .settings-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      font-family: inherit;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .settings-btn:active { background: rgba(0, 0, 0, 0.03); }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 32px;
+      flex: 0 0 auto;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #d7e0ea;
+      border-radius: 32px;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .switch input:checked + .slider { background-color: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(24px); }
+
+    /* Нижня панель навігації */
     .tabbar {
       background: var(--bg);
       padding: 8px 14px max(14px, env(safe-area-inset-bottom));
@@ -483,6 +795,7 @@
     .tab.active .ion { display: block; }
     .tab.active .ioff { display: none; }
 
+    /* Шторка "+" */
     .overlay {
       position: absolute;
       inset: 0;
@@ -534,6 +847,7 @@
     .sheet-row:active { background: rgba(0, 0, 0, 0.04); }
     .sheet-row svg { flex: 0 0 auto; width: 24px; height: 24px; }
 
+    /* Повна виписка документа */
     .doc-overlay {
       position: absolute;
       inset: 0;
@@ -679,6 +993,7 @@
 
     .dv-idcol { flex: 1 1 auto; min-width: 0; }
 
+    /* Редактор даних */
     .edit-modal {
       position: absolute;
       inset: 0;
@@ -792,11 +1107,7 @@
       transition: opacity 0.25s ease;
     }
 
-    .pin-screen.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
+    .pin-screen.hide { opacity: 0; pointer-events: none; }
     .pin-screen[hidden] { display: none; }
 
     .pin-title {
@@ -821,18 +1132,9 @@
       transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .pin-dot.filled {
-      background: #1a1a1a;
-      transform: scale(1.1);
-    }
-
-    .pin-dots.error {
-      animation: pinShake 0.35s ease;
-    }
-
-    .pin-dots.error .pin-dot {
-      background: #d93829;
-    }
+    .pin-dot.filled { background: #1a1a1a; transform: scale(1.1); }
+    .pin-dots.error { animation: pinShake 0.35s ease; }
+    .pin-dots.error .pin-dot { background: #d93829; }
 
     @keyframes pinShake {
       0%, 100% { transform: translateX(0); }
@@ -868,10 +1170,7 @@
       transition: transform 0.1s ease, background 0.1s ease;
     }
 
-    .pin-key:active {
-      transform: scale(0.92);
-      background: #f0ede2;
-    }
+    .pin-key:active { transform: scale(0.92); background: #f0ede2; }
 
     .pin-del {
       background: none;
@@ -905,7 +1204,7 @@
 <body>
   <div class="phone-frame">
     <div id="app">
-      <!-- ЕКРАН 1: РЕЗЕРВ ID (без фото на картці) -->
+      <!-- ЕКРАН 1: РЕЗЕРВ ID -->
       <section class="screen" data-screen="reserve">
         <div class="top">
           <button type="button" class="notif" id="notifBtn">
@@ -987,23 +1286,35 @@
 
       <!-- ЕКРАН 2: СЕРВІСИ -->
       <section class="screen" data-screen="services" hidden>
-        <div class="scroll">
+        <div class="scroll" style="padding-bottom: 16px;">
           <div class="page-title">Сервіси</div>
           <div class="svc-list">
-            <button type="button" class="svc-row" data-toast="Подача запиту на виправлення даних">
-              <span>Виправити дані онлайн</span><span>›</span>
-            </button>
-            <div class="svc-div"></div>
-            <button type="button" class="svc-row" data-toast="Електронні направлення на ВЛК">
-              <span>Направлення на ВЛК</span><span>›</span>
+            <button type="button" class="svc-row" data-toast="Запит на виправлення даних онлайн">
+              <span>Виправити дані онлайн</span><span class="chev">›</span>
             </button>
             <div class="svc-div"></div>
             <button type="button" class="svc-row" data-toast="Запит на оформлення відстрочки">
-              <span>Оформлення відстрочки</span><span>›</span>
+              <span>Запит на відстрочку</span><span class="chev">›</span>
             </button>
             <div class="svc-div"></div>
-            <button type="button" class="svc-row" data-toast="Штрафи та постанови ТЦК відсутні">
-              <span>Штрафи онлайн</span><span>›</span>
+            <button type="button" class="svc-row" data-toast="Електронні направлення на ВЛК">
+              <span>Направлення на ВЛК</span><span class="chev">›</span>
+            </button>
+            <div class="svc-div"></div>
+            <button type="button" class="svc-row" id="svcExtendedBtn">
+              <span>Розширені дані з реєстру</span><span class="chev">›</span>
+            </button>
+            <div class="svc-div"></div>
+            <button type="button" class="svc-row" data-toast="Постановка на військовий облік">
+              <span>Стати на облік</span><span class="chev">›</span>
+            </button>
+            <div class="svc-div"></div>
+            <button type="button" class="svc-row" data-toast="Уточнення контактних даних">
+              <span>Уточнити контактні дані</span><span class="chev">›</span>
+            </button>
+            <div class="svc-div"></div>
+            <button type="button" class="svc-row" id="openFinesBtn">
+              <span>Штрафи</span><span class="chev">›</span>
             </button>
           </div>
         </div>
@@ -1011,7 +1322,27 @@
 
       <!-- ЕКРАН 3: ВАКАНСІЇ -->
       <section class="screen" data-screen="vacancies" hidden>
-        <div class="scroll" style="padding-bottom: 24px;">
+        <!-- Стартовий екран (Lobby X) -->
+        <div id="vacIntro" style="display:flex;flex-direction:column;height:100%;">
+          <div class="vac-top">
+            <button type="button" class="vac-help-btn" data-toast="Довідка по розділу Вакансії">?</button>
+          </div>
+          <div class="page-title" style="padding-top:6px;">Вакансії</div>
+          <div class="vac-intro-body">
+            <p>Тут знаходяться актуальні посади для служби в українському війську, надані у співпраці з платформою Lobby X.</p>
+            <p>Це найбільший перелік пропозицій, який допоможе знайти ту, що підходить саме вам. Обирайте варіанти, подавайте заявки у кілька кліків і очікуйте відповіді від бригади</p>
+          </div>
+          <div class="sub-bottom">
+            <label class="check-row">
+              <input type="checkbox" id="vacNoShow" />
+              <span>Більше не показувати</span>
+            </label>
+            <button type="button" class="orange-btn" id="vacStartBtn">Почати</button>
+          </div>
+        </div>
+
+        <!-- Список вакансій після натискання "Почати" -->
+        <div id="vacList" class="scroll" style="padding-bottom: 24px;" hidden>
           <div class="page-title">Вакансії</div>
           <div class="page-sub">Оберіть напрямок служби в Силах оборони</div>
 
@@ -1033,27 +1364,66 @@
 
       <!-- ЕКРАН 4: МЕНЮ -->
       <section class="screen" data-screen="menu" hidden>
-        <div class="scroll" style="padding-bottom: 24px;">
+        <div class="scroll">
           <div class="page-title">Меню</div>
-          <div class="page-sub">Версія застосунку 1.6.0</div>
+          <div class="page-sub">Версія 2.6.0</div>
 
           <div class="menu-group">
-            <button type="button" class="menu-row" id="menuEditBtn">
-              <span class="ic">✎</span><span class="lbl">Редагувати дані картки</span><span>›</span>
+            <button type="button" class="menu-row" id="openSessionsBtn">
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              </span>
+              <span class="lbl">Активні сесії</span>
+              <span class="chev">›</span>
             </button>
             <div class="menu-div"></div>
+            <button type="button" class="menu-row" id="openSettingsBtn">
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              </span>
+              <span class="lbl">Налаштування</span>
+              <span class="chev">›</span>
+            </button>
+          </div>
+
+          <div class="menu-group">
             <button type="button" class="menu-row" data-toast="Питання та відповіді відкрито">
-              <span class="ic">?</span><span class="lbl">Питання та відповіді</span><span>›</span>
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><text x="12" y="13.5" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">?</text></svg>
+              </span>
+              <span class="lbl">Питання та відповіді</span>
+              <span class="chev">›</span>
             </button>
             <div class="menu-div"></div>
             <button type="button" class="menu-row" data-toast="Служба підтримки: чат-бот активний">
-              <span class="ic">💬</span><span class="lbl">Служба підтримки</span><span>›</span>
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 9l5 3 5-3"></path></svg>
+              </span>
+              <span class="lbl">Служба підтримки</span>
+              <span class="chev">›</span>
             </button>
             <div class="menu-div"></div>
-            <button type="button" class="menu-row" data-toast="Налаштування безпеки">
-              <span class="ic">⚙</span><span class="lbl">Налаштування</span><span>›</span>
+            <button type="button" class="menu-row" id="copyDeviceBtn">
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </span>
+              <span class="lbl">Копіювати номер пристрою</span>
             </button>
           </div>
+
+          <div class="menu-group">
+            <button type="button" class="menu-row" data-toast="Сканер QR-коду відкрито">
+              <span class="ic">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><text x="12" y="15" font-size="8" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">QR</text></svg>
+              </span>
+              <span class="lbl">Сканувати документ</span>
+            </button>
+          </div>
+
+          <button type="button" class="logout-btn" id="logoutBtn">Вийти</button>
+          <button type="button" class="privacy-link" data-toast="Повідомлення про обробку персональних даних">
+            Повідомлення про обробку<br>персональних даних
+          </button>
         </div>
       </section>
     </div>
@@ -1092,6 +1462,126 @@
         </button>
       </div>
     </nav>
+
+    <!-- ПІД-ЕКРАН: СПОВІЩЕННЯ -->
+    <div class="subscreen" id="notifScreen" hidden>
+      <div class="sub-top">
+        <button type="button" class="back-btn" data-close-sub="notifScreen" aria-label="Назад">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        </button>
+      </div>
+      <div class="sub-title">Сповіщення</div>
+      <div class="scroll" style="padding-bottom: 24px;">
+        <div class="white-card">
+          <div class="notif-title">Отримали дані з реєстру</div>
+          <div class="notif-body">Резерв ID з QR-кодом уже на головному екрані</div>
+          <div class="notif-div"></div>
+          <div class="notif-time">18.12.2026 о 07:50</div>
+        </div>
+
+        <div class="white-card">
+          <div class="notif-title">Надсилаємо запит до реєстру</div>
+          <div class="notif-body">Ви отримаєте сповіщення про результат</div>
+          <div class="notif-div"></div>
+          <div class="notif-time">18.12.2026 о 07:48</div>
+        </div>
+
+        <div class="white-card">
+          <div class="notif-title">Нова можливість у Резерв+</div>
+          <div class="notif-body">«Кандидат рекрутингового відбору»: ТЦК не направлять в іншу частину</div>
+          <div class="notif-div"></div>
+          <div class="notif-time">11.12.2026 о 14:55</div>
+        </div>
+
+        <div class="white-card">
+          <div class="notif-title">Отримали дані з реєстру</div>
+          <div class="notif-body">Резерв ID з QR-кодом уже на головному екрані</div>
+          <div class="notif-div"></div>
+          <div class="notif-time">10.12.2026 о 11:20</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПІД-ЕКРАН: ШТРАФИ ОНЛАЙН -->
+    <div class="subscreen" id="finesScreen" hidden>
+      <div class="sub-top">
+        <button type="button" class="back-btn" data-close-sub="finesScreen" aria-label="Назад">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        </button>
+      </div>
+      <div class="sub-title">Штрафи онлайн</div>
+      <div class="sub-desc">У цьому розділі деталі про штрафи та як їх врегулювати.</div>
+      <div class="sub-bottom">
+        <label class="check-row">
+          <input type="checkbox" id="finesNoShow" />
+          <span>Більше не показувати</span>
+        </label>
+        <button type="button" class="orange-btn" id="finesStartBtn">Почати</button>
+      </div>
+    </div>
+
+    <!-- ПІД-ЕКРАН: АКТИВНІ СЕСІЇ -->
+    <div class="subscreen" id="sessionsScreen" hidden>
+      <div class="sub-top">
+        <button type="button" class="back-btn" data-close-sub="sessionsScreen" aria-label="Назад">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        </button>
+      </div>
+      <div class="sub-title">Активні сесії</div>
+      <div class="scroll">
+        <div class="white-card">
+          <div class="session-badge">
+            <span class="session-dot"></span>
+            <span>Поточна сесія</span>
+          </div>
+          <div class="session-row">
+            <div>
+              <div class="session-os">Android 13</div>
+              <div class="session-meta">Дата підключення: 01.09.2026, 05:37</div>
+              <div class="session-meta">Остання активність: сьогодні, 16:47</div>
+            </div>
+            <span class="chev">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПІД-ЕКРАН: НАЛАШТУВАННЯ -->
+    <div class="subscreen" id="settingsScreen" hidden>
+      <div class="sub-top">
+        <button type="button" class="back-btn" data-close-sub="settingsScreen" aria-label="Назад">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+        </button>
+      </div>
+      <div class="sub-title">Налаштування</div>
+      <div class="scroll">
+        <div class="menu-group" style="margin-top: 16px;">
+          <button type="button" class="settings-row settings-btn" id="changePinBtn">
+            <span>Змінити код для входу</span>
+          </button>
+          <div class="menu-div"></div>
+          <button type="button" class="settings-row settings-btn" data-toast="У вас остання версія 2.6.0">
+            <span>Оновити застосунок</span>
+          </button>
+          <div class="menu-div"></div>
+          <div class="settings-row">
+            <span>Отримувати сповіщення про повістки, надіслані Укрпоштою</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleUkrposhta" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="menu-div"></div>
+          <div class="settings-row">
+            <span>Перевіряти QR офлайн</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleQrOffline" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ШТОРКА "+" -->
     <div class="overlay" id="plusOverlay" hidden>
@@ -1334,6 +1824,7 @@
   </div>
 
   <script>
+    const LOCAL_KEY = 'rezerv_plus_backup_v2';
     const DEFAULT_PHOTO = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23b8b4a0%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22145%22%20r%3D%2252%22%20fill%3D%22%238c8875%22%2F%3E%3Cpath%20d%3D%22M65%20340c0-55%2038-90%2085-90s85%2035%2085%2090%22%20fill%3D%22%238c8875%22%2F%3E%3C%2Fsvg%3E';
 
     const DEFAULT_DATA = {
@@ -1355,25 +1846,43 @@
       oberig: '00000000000000000000',
       updateStatus: 'Дані оновлено вчасно',
       updatedDate: '15.12.2026',
-      stripUpdated: false
+      stripUpdated: false,
+      pinCode: '1111',
+      notifyUkrposhta: false,
+      qrOffline: true
     };
 
     const $ = (id) => document.getElementById(id);
 
-    async function loadDataFromServer() {
+    function loadLocalBackup() {
       try {
-        const res = await fetch('/api/data');
-        if (res.ok) {
-          const serverData = await res.json();
-          if (serverData && Object.keys(serverData).length > 0) {
-            return { ...DEFAULT_DATA, ...serverData };
-          }
-        }
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) return { ...DEFAULT_DATA, ...JSON.parse(raw) };
       } catch (e) {}
       return { ...DEFAULT_DATA };
     }
 
+    function saveLocalBackup(data) {
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    async function loadDataFromServer() {
+      try {
+        const res = await fetch('/api/data', { cache: 'no-store' });
+        if (res.ok) {
+          const serverData = await res.json();
+          if (serverData && Object.keys(serverData).length > 0) {
+            const merged = { ...DEFAULT_DATA, ...serverData };
+            saveLocalBackup(merged);
+            return merged;
+          }
+        }
+      } catch (e) {}
+      return loadLocalBackup();
+    }
+
     async function saveDataToStorage(data) {
+      saveLocalBackup(data);
       try {
         const res = await fetch('/api/data', {
           method: 'POST',
@@ -1407,7 +1916,7 @@
       });
     }
 
-    let appData = { ...DEFAULT_DATA };
+    let appData = loadLocalBackup();
     let pendingPhotoDataUrl = null;
 
     function setPhoto(el, src) {
@@ -1451,6 +1960,9 @@
       $('docOberig').textContent = data.oberig || '—';
       $('docUpdateStatus').textContent = data.updateStatus || '—';
       $('docUpdatedDate').textContent = data.updatedDate || '—';
+
+      $('toggleUkrposhta').checked = !!data.notifyUkrposhta;
+      $('toggleQrOffline').checked = data.qrOffline !== false;
     }
 
     const fieldMap = {
@@ -1476,9 +1988,7 @@
     function populateEditForm(data) {
       pendingPhotoDataUrl = null;
       $('inPhotoFile').value = '';
-      Object.entries(fieldMap).forEach(([id, key]) => {
-        $(id).value = data[key];
-      });
+      Object.entries(fieldMap).forEach(([id, key]) => { $(id).value = data[key]; });
     }
 
     function drawQRCode(canvas) {
@@ -1492,12 +2002,7 @@
       ctx.fillStyle = '#000000';
 
       const rect = (x, y, w = 1, h = 1) => {
-        ctx.fillRect(
-          Math.floor(x * cellSize),
-          Math.floor(y * cellSize),
-          Math.ceil(w * cellSize),
-          Math.ceil(h * cellSize)
-        );
+        ctx.fillRect(Math.floor(x * cellSize), Math.floor(y * cellSize), Math.ceil(w * cellSize), Math.ceil(h * cellSize));
       };
 
       const drawFinder = (gx, gy) => {
@@ -1523,35 +2028,21 @@
       drawFinder(0, cells - 7);
 
       let seed = 84729153;
-      const inZone = (x, y, gx, gy, sz) =>
-        x >= gx && x < gx + sz && y >= gy && y < gy + sz;
+      const inZone = (x, y, gx, gy, sz) => x >= gx && x < gx + sz && y >= gy && y < gy + sz;
 
       for (let y = 0; y < cells; y++) {
         for (let x = 0; x < cells; x++) {
-          if (
-            inZone(x, y, 0, 0, 8) ||
-            inZone(x, y, cells - 8, 0, 8) ||
-            inZone(x, y, 0, cells - 8, 8)
-          ) {
-            continue;
-          }
+          if (inZone(x, y, 0, 0, 8) || inZone(x, y, cells - 8, 0, 8) || inZone(x, y, 0, cells - 8, 8)) continue;
           if (y === 6 || x === 6) {
             if ((x + y) % 2 === 0) rect(x, y);
             continue;
           }
           seed = (seed * 1664525 + 1013904223) >>> 0;
-          if ((seed & 0xff) < 128) {
-            rect(x, y);
-          }
+          if ((seed & 0xff) < 128) rect(x, y);
         }
       }
 
-      const align = [24, 42];
-      align.forEach((ax) => {
-        align.forEach((ay) => {
-          drawAlignment(ax, ay);
-        });
-      });
+      [24, 42].forEach((ax) => [24, 42].forEach((ay) => drawAlignment(ax, ay)));
     }
 
     drawQRCode($('qrCanvas'));
@@ -1562,6 +2053,7 @@
       applyDataToUI(appData);
     });
 
+    // Перевертання картки
     const flipCard = $('flipCard');
     const toggleFlip = () => {
       const flipped = flipCard.classList.toggle('flipped');
@@ -1580,6 +2072,7 @@
       }
     });
 
+    // Навігація по вкладках
     const tabs = document.querySelectorAll('.tab');
     const screens = document.querySelectorAll('.screen');
 
@@ -1591,6 +2084,7 @@
       });
     });
 
+    // Toast
     let toastTimer;
     function showToast(msg) {
       const toast = $('toast');
@@ -1604,8 +2098,58 @@
       el.addEventListener('click', () => showToast(el.getAttribute('data-toast')));
     });
 
-    $('notifBtn').addEventListener('click', () => showToast('Нових сповіщень немає'));
+    // Під-екрани
+    const openSub = (id) => { $(id).hidden = false; };
+    const closeSub = (id) => { $(id).hidden = true; };
 
+    document.querySelectorAll('[data-close-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => closeSub(btn.getAttribute('data-close-sub')));
+    });
+
+    $('notifBtn').addEventListener('click', () => openSub('notifScreen'));
+    $('openFinesBtn').addEventListener('click', () => openSub('finesScreen'));
+    $('openSessionsBtn').addEventListener('click', () => openSub('sessionsScreen'));
+    $('openSettingsBtn').addEventListener('click', () => openSub('settingsScreen'));
+
+    $('finesStartBtn').addEventListener('click', () => {
+      showToast('Штрафів та постанов не знайдено');
+    });
+
+    $('vacStartBtn').addEventListener('click', () => {
+      $('vacIntro').hidden = true;
+      $('vacList').hidden = false;
+    });
+
+    $('copyDeviceBtn').addEventListener('click', () => {
+      const deviceId = 'RZV-8492-1047-9381';
+      if (navigator.clipboard) navigator.clipboard.writeText(deviceId).catch(() => {});
+      showToast('Номер пристрою скопійовано');
+    });
+
+    $('toggleUkrposhta').addEventListener('change', async (e) => {
+      appData.notifyUkrposhta = e.target.checked;
+      await saveDataToStorage(appData);
+      showToast(e.target.checked ? 'Сповіщення увімкнено' : 'Сповіщення вимкнено');
+    });
+
+    $('toggleQrOffline').addEventListener('change', async (e) => {
+      appData.qrOffline = e.target.checked;
+      await saveDataToStorage(appData);
+      showToast(e.target.checked ? 'Перевірку QR офлайн увімкнено' : 'Перевірку QR офлайн вимкнено');
+    });
+
+    $('changePinBtn').addEventListener('click', async () => {
+      const next = prompt('Введіть новий 4-значний код для входу:', appData.pinCode || '1111');
+      if (next && /^\d{4}$/.test(next.trim())) {
+        appData.pinCode = next.trim();
+        await saveDataToStorage(appData);
+        showToast('Код для входу змінено');
+      } else if (next !== null) {
+        showToast('Потрібно рівно 4 цифри');
+      }
+    });
+
+    // Шторка, документ та редактор
     const plusOverlay = $('plusOverlay');
     const docOverlay = $('docOverlay');
     const docView = $('docView');
@@ -1620,17 +2164,19 @@
       if (e.target === plusOverlay) plusOverlay.hidden = true;
     });
 
+    const openDocView = () => {
+      plusOverlay.hidden = true;
+      docOverlay.hidden = false;
+      docView.hidden = false;
+    };
+
     const closeDocView = () => {
       docOverlay.hidden = true;
       docView.hidden = true;
     };
 
-    $('actViewDoc').addEventListener('click', () => {
-      plusOverlay.hidden = true;
-      docOverlay.hidden = false;
-      docView.hidden = false;
-    });
-
+    $('actViewDoc').addEventListener('click', openDocView);
+    $('svcExtendedBtn').addEventListener('click', openDocView);
     $('closeDocBtn').addEventListener('click', closeDocView);
     docOverlay.addEventListener('click', closeDocView);
 
@@ -1639,7 +2185,7 @@
       appData.stripUpdated = true;
       applyDataToUI(appData);
       const saved = await saveDataToStorage(appData);
-      showToast(saved ? 'Документ успішно оновлено' : 'Помилка збереження на сервері');
+      showToast(saved ? 'Документ успішно оновлено' : 'Збережено локально');
     });
 
     const openEditModal = () => {
@@ -1649,7 +2195,6 @@
     };
 
     $('actEditData').addEventListener('click', openEditModal);
-    $('menuEditBtn').addEventListener('click', openEditModal);
     $('docEditBtn').addEventListener('click', openEditModal);
     $('closeEditModal').addEventListener('click', () => { editModal.hidden = true; });
 
@@ -1700,21 +2245,27 @@
       applyDataToUI(appData);
       const saved = await saveDataToStorage(appData);
       editModal.hidden = true;
-      showToast(saved ? 'Усі дані збережено на сервері' : 'Помилка збереження на сервері');
+      showToast(saved ? 'Усі дані збережено на сервері' : 'Збережено локально');
     });
 
     // Екран блокування (код за замовчуванням: 1111)
-    const DEFAULT_PIN = '1111';
     const pinScreen = $('pinScreen');
     const pinDotsWrap = $('pinDots');
     const pinDots = pinDotsWrap.querySelectorAll('.pin-dot');
     let enteredPin = '';
 
     function updatePinDots() {
-      pinDots.forEach((dot, i) => {
-        dot.classList.toggle('filled', i < enteredPin.length);
-      });
+      pinDots.forEach((dot, i) => dot.classList.toggle('filled', i < enteredPin.length));
     }
+
+    function lockApp() {
+      enteredPin = '';
+      updatePinDots();
+      pinScreen.hidden = false;
+      requestAnimationFrame(() => pinScreen.classList.remove('hide'));
+    }
+
+    $('logoutBtn').addEventListener('click', lockApp);
 
     function handlePinDigit(digit) {
       if (enteredPin.length >= 4) return;
@@ -1722,7 +2273,8 @@
       updatePinDots();
 
       if (enteredPin.length === 4) {
-        if (enteredPin === DEFAULT_PIN) {
+        const currentPin = appData.pinCode || '1111';
+        if (enteredPin === currentPin) {
           setTimeout(() => {
             pinScreen.classList.add('hide');
             setTimeout(() => { pinScreen.hidden = true; }, 260);
@@ -1749,7 +2301,7 @@
     });
 
     $('pinForgot').addEventListener('click', () => {
-      showToast('Код для входу: ' + DEFAULT_PIN);
+      showToast('Код для входу: ' + (appData.pinCode || '1111'));
     });
   </script>
 </body>
